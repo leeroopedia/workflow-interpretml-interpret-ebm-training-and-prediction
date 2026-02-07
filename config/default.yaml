@@ -1,0 +1,79 @@
+# Default configuration for EBM Training and Prediction
+# See: https://interpret.ml/docs for full parameter documentation
+
+# Data settings
+data:
+  # Path to input CSV file (or use --data-path CLI flag)
+  path: null
+  # Name of the target column
+  target_column: "target"
+  # Test set fraction for train/test split
+  test_size: 0.2
+  # Random seed for reproducibility
+  random_state: 42
+
+# Model settings
+model:
+  # Task type: "classification" or "regression" (auto-detected if null)
+  task: null
+  # Maximum number of bins for main effect terms
+  max_bins: 1024
+  # Maximum number of bins for interaction terms
+  max_interaction_bins: 64
+  # Number of interaction terms to detect
+  # Can be int, float fraction, "Nx" multiplier, or list of specific pairs
+  interactions: 10
+  # Number of outer bags for variance estimation
+  outer_bags: 14
+  # Validation set fraction within each bag
+  validation_size: 0.15
+
+# Training hyperparameters
+training:
+  # Boosting learning rate
+  learning_rate: 0.015
+  # Maximum boosting rounds
+  max_rounds: 50000
+  # Early stopping patience (rounds without improvement)
+  early_stopping_rounds: 100
+  # Early stopping tolerance
+  early_stopping_tolerance: 1.0e-5
+  # Maximum leaves per tree (2 = stumps for interpretability)
+  max_leaves: 2
+  # Greedy-to-cyclic ratio for boosting
+  greedy_ratio: 10.0
+  # Number of initial smoothing rounds
+  smoothing_rounds: 75
+  # Smoothing rounds for interaction terms
+  interaction_smoothing_rounds: 75
+
+# Regularization
+regularization:
+  # Minimum samples in a leaf node
+  min_samples_leaf: 4
+  # Minimum hessian for a valid split
+  min_hessian: 1.0e-4
+  # L1 regularization strength
+  reg_alpha: 0.0
+  # L2 regularization strength
+  reg_lambda: 0.0
+  # Maximum delta step constraint
+  max_delta_step: 0.0
+
+# Binning settings
+binning:
+  # Binning strategy: "quantile", "uniform", "rounded_quantile", "winsorized"
+  strategy: "quantile"
+  # Minimum samples per bin
+  min_samples_bin: 1
+
+# Output settings
+output:
+  # Directory for saving model artifacts
+  model_dir: "outputs/models"
+  # Directory for saving predictions
+  predictions_dir: "outputs/predictions"
+  # Whether to save feature importance plots
+  save_plots: true
+  # Directory for plots
+  plots_dir: "outputs/plots"
